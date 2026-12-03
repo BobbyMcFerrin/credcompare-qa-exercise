@@ -1,0 +1,42 @@
+{
+  "name": "credcompare-qa-exercise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CredCompare Lite: a small multi-lender patient financing app, built for a QA interview exercise.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
