@@ -1,6 +1,6 @@
 # API
 
-Base URL: `http://localhost:3001/api` (the web app also proxies `http://localhost:5173/api`).
+Base URL: `http://localhost:3001/api` (the web app also proxies `http://localhost:5175/api`).
 Requests and responses are JSON. Errors look like `{ "error": "message", "fields": { "field": "message" } }`.
 
 ## Patient (the application link)

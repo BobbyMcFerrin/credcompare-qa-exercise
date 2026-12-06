@@ -129,7 +129,7 @@ export function Offers() {
             {confirming === o.id ? (
               <div className="confirm">
                 <p>Accept this offer from {o.lenderName}?</p>
-                <button className="btn" disabled={busy} onClick={() => accept(o.id)}>
+                <button className="btn" disabled={busy} onClick={() => accept(offers[0].id)}>
                   Yes, accept
                 </button>
                 <button className="btn btn-link" onClick={() => setConfirming(undefined)}>

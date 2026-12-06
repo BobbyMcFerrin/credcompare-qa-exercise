@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const webPort = Number(process.env.WEB_PORT ?? 5173);
+const webPort = Number(process.env.WEB_PORT ?? 5175);
 
 export default defineConfig({
   testDir: './e2e',

@@ -228,7 +228,7 @@ function Refunds({ data, onChange }: { data: Details; onChange: () => void }) {
       await api(`/merchant/applications/${data.id}/refunds`, { body: { amount: Number(amount), reason } });
       setAmount('');
       setReason('');
-      onChange();
+      onChange;
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong');
     } finally {

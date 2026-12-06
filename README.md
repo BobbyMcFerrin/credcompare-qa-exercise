@@ -22,7 +22,7 @@ npm run dev
 
 | What | Where |
 |------|-------|
-| Web app | http://localhost:5173 |
+| Web app | http://localhost:5175 |
 | API (for Postman, Bruno or Insomnia) | http://localhost:3001/api |
 
 `npm run dev` starts both the API server and the web app. Stop it with `Ctrl+C`.
@@ -30,8 +30,24 @@ npm run dev
 The data lives in memory (SQLite), and the same demo data set is loaded every time the server starts. You can
 also reload it from the home page (**Reset demo data**) or with `POST /api/admin/reset`.
 
-If a port is already taken: `WEB_PORT=5174 API_PORT=3002 npm run dev` (on Windows PowerShell:
-`$env:WEB_PORT=5174; $env:API_PORT=3002; npm run dev`).
+### Today's applications
+
+The demo data covers the last four months. To add fresh applications from today, in different stages, run this
+in a second terminal while the app is running:
+
+```bash
+npm run data
+```
+
+It resets the demo data, then adds 7 applications through the API: a link not opened yet, a verified phone with
+the application not sent yet, approved applications with their offers, a declined one and an accepted (funded) one.
+It prints their IDs and their patient and portal links, and also one expired link from the demo data. To add them
+without resetting first: `npm run data -- --keep`.
+
+They live in memory too: after a restart or a reset, run `npm run data` again.
+
+If a port is already taken: `WEB_PORT=5176 API_PORT=3002 npm run dev` (on Windows PowerShell:
+`$env:WEB_PORT=5176; $env:API_PORT=3002; npm run dev`).
 
 ## Tests
 
@@ -50,6 +66,7 @@ server/        API server (Express + SQLite in memory)
   routes/      patient.ts (the application link), merchant.ts (the provider portal)
   routing.ts   lender waterfall
   seed.ts      demo data
+scripts/       prepare-data.mjs (npm run data: today's applications)
 shared/        code used by both the server and the web app (validation, finance)
 web/           React web app (Vite)
 tests/         unit and API tests
@@ -129,7 +146,8 @@ An offer is a **swap** when an earlier lender declined the application before th
 - **Total of payments** = monthly payment × term.
 - The offers page lists the offers from the lowest APR to the highest, and marks the offer with the
   **lowest APR** with a "Lowest APR" badge.
-- The patient accepts one offer. The application is then *funded* for the offer amount.
+- The patient chooses one offer and confirms it. The application is then *funded* with **the offer the patient
+  chose**, for the offer amount.
 
 ### Application statuses
 
@@ -146,14 +164,17 @@ An offer is a **swap** when an earlier lender declined the application before th
 
 - **Applications list**: search (patient name, email or ID), filters (status, staff member, location,
   created date **From** and **To**, both **inclusive**, as UTC calendar days), sorting by column, and paging
-  (10, 25, 50 or 100 rows). Every application must be reachable through the pages.
+  (10, 25, 50 or 100 rows). Every application must be reachable through the pages. The list says which rows are
+  on screen, for example "Showing 26–50 of 347".
 - **Dashboard**:
+  - *Filters*: a date range and a location. Every number on the dashboard follows both filters.
   - *Approval rate* = approved ÷ submitted applications.
   - *Take-rate* = accepted ÷ **approved** applications.
   - *Approved* counts the applications that got at least one offer (approved, accepted or refunded).
   - *Accepted* counts accepted and refunded applications.
 - **Refunds**: only for accepted (funded) applications. Partial refunds are allowed, but the **total of all
   refunds can never be more than the funded amount**. When refunds reach the funded amount, the status
-  becomes Refunded.
+  becomes Refunded. After a refund, the refunded total, the refundable amount and the list of refunds update right
+  away.
 - **Privacy**: the provider portal shows the SSN masked (`***-**-6789`). **The full SSN must never leave the
   server**: not in a page, not in an API response.

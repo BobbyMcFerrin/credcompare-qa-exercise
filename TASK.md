@@ -16,7 +16,7 @@ npm run dev
 npm test
 ```
 
-Open http://localhost:5173. Read the **Product rules** in [README.md](README.md): they are the specification.
+Open http://localhost:5175. Read the **Product rules** in [README.md](README.md): they are the specification.
 
 ## 1. Explore and find bugs (about 25 minutes)
 

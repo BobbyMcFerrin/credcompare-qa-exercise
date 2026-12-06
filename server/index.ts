@@ -1,7 +1,7 @@
 import { createApp } from './app';
 
 const apiPort = Number(process.env.API_PORT ?? 3001);
-const webPort = Number(process.env.WEB_PORT ?? 5173);
+const webPort = Number(process.env.WEB_PORT ?? 5175);
 const { app } = await createApp();
 
 app.listen(apiPort, () => {

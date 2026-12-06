@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
-import { TERMS, type ApplicationInput, type FieldErrors } from '../../../shared/types';
+import type { ApplicationInput, FieldErrors } from '../../../shared/types';
 import { validateApplication } from '../../../shared/validation';
 import { api, ApiError } from '../../api';
 import { ErrorBox, Field, Loading } from '../../components/ui';
 import { dateTime, money } from '../../format';
+
+const TERM_OPTIONS = [6, 12, 24, 36, 48];
 
 interface LinkInfo {
   token: string;
@@ -253,7 +255,7 @@ function ApplicationForm({ info }: { info: LinkInfo }) {
         </Field>
         <Field label="Preferred term" htmlFor="requestedTerm" error={errors.requestedTerm}>
           <select id="requestedTerm" value={form.requestedTerm} onChange={set('requestedTerm')}>
-            {TERMS.map((t) => (
+            {TERM_OPTIONS.map((t) => (
               <option key={t} value={t}>
                 {t} months
               </option>

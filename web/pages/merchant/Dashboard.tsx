@@ -65,7 +65,7 @@ export function Dashboard() {
       params.set('from', isoDay(new Date(today.getTime() - (Number(range) - 1) * 86_400_000)));
       params.set('to', isoDay(today));
     }
-    if (locationId) params.set('locationId', locationId);
+    if (locationId) params.set('location', locationId);
     api<DashboardData>(`/merchant/dashboard?${params}`)
       .then((d) => {
         setData(d);

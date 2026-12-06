@@ -97,7 +97,7 @@ export function Applications() {
     setParams(next);
   }
 
-  const first = data && data.total > 0 ? (data.page - 1) * data.pageSize + 1 : 0;
+  const first = data && data.total > 0 ? (data.page - 1) * data.pageSize : 0;
   const last = data ? Math.min(data.page * data.pageSize, data.total) : 0;
   const hasFilters = FILTER_KEYS.some((k) => params.get(k));
 
